@@ -409,7 +409,9 @@
     <a class="nav-link" id="nav-dashboard" href="dashboard.html">Dashboard</a>
     <a class="nav-link" href="reviews.html">Reviews</a>
     <a class="nav-link active" href="reports.html">Reports</a>
-    <a class="nav-link" id="nav-admin" href="admin-employees.html" style="display:none">Administration</a>
+    <a class="nav-link" id="nav-safety" href="safety.html" style="display:none">Safety</a>
+    <a class="nav-link" id="nav-retention" href="retention.html" style="display:none">Retention</a>
+    <a class="nav-link" id="nav-admin" href="adminemployees.html" style="display:none">Administration</a>
   </nav>
   <div class="nav-right">
     <div class="user-chip">
@@ -427,7 +429,9 @@
   <a class="nav-link" href="dashboard.html">Dashboard</a>
   <a class="nav-link" href="reviews.html">Reviews</a>
   <a class="nav-link active" href="reports.html">Reports</a>
-  <a class="nav-link" id="mobile-nav-admin" href="admin-employees.html" style="display:none">Administration</a>
+  <a class="nav-link" id="mobile-nav-safety" href="safety.html" style="display:none">Safety</a>
+  <a class="nav-link" id="mobile-nav-retention" href="retention.html" style="display:none">Retention</a>
+  <a class="nav-link" id="mobile-nav-admin" href="adminemployees.html" style="display:none">Administration</a>
   <div class="mobile-divider"></div>
   <button class="btn-logout" id="logout-btn-mobile">Sign out</button>
 </nav>
@@ -975,8 +979,8 @@
       'color:#065F46;font-weight:700');
     const isAdmin = true;
     if (isAdmin) {
-      const el = document.getElementById('nav-admin'); if (el) el.style.display = '';
-      const el2 = document.getElementById('mobile-nav-admin'); if (el2) el2.style.display = '';
+      ['nav-safety','mobile-nav-safety','nav-retention','mobile-nav-retention','nav-admin','mobile-nav-admin']
+        .forEach(id => { const el = document.getElementById(id); if (el) el.style.display = ''; });
     }
     setupYearSelect();
     await loadReport();

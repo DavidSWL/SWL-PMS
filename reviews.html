@@ -825,6 +825,8 @@
     <a class="nav-link" id="nav-dashboard" href="dashboard.html" style="display:none">Dashboard</a>
     <a class="nav-link active" href="reviews.html">Reviews</a>
     <a class="nav-link" id="nav-reports" href="reports.html" style="display:none">Reports</a>
+    <a class="nav-link" id="nav-safety" href="safety.html" style="display:none">Safety</a>
+    <a class="nav-link" id="nav-retention" href="retention.html" style="display:none">Retention</a>
     <a class="nav-link" id="nav-admin" href="adminemployees.html" style="display:none">Administration</a>
   </nav>
   <div class="nav-right">
@@ -843,6 +845,8 @@
   <a class="nav-link" id="mobile-nav-dashboard" href="dashboard.html" style="display:none">Dashboard</a>
   <a class="nav-link active" href="reviews.html">Reviews</a>
   <a class="nav-link" id="mobile-nav-reports" href="reports.html" style="display:none">Reports</a>
+  <a class="nav-link" id="mobile-nav-safety" href="safety.html" style="display:none">Safety</a>
+  <a class="nav-link" id="mobile-nav-retention" href="retention.html" style="display:none">Retention</a>
   <a class="nav-link" id="mobile-nav-admin" href="adminemployees.html" style="display:none">Administration</a>
   <div class="mobile-divider"></div>
   <button class="btn-logout" id="logout-btn-mobile">Sign out</button>
@@ -1840,7 +1844,7 @@
     const isMgrOrUp = isAdmin || role === 'manager' || role === 'executive';
     const show = id => { const el = document.getElementById(id); if (el) el.style.display = ''; };
     if (isMgrOrUp) { show('nav-dashboard'); show('mobile-nav-dashboard'); }
-    if (isAdmin)   { show('nav-reports'); show('mobile-nav-reports'); show('nav-admin'); show('mobile-nav-admin'); }
+    if (isAdmin)   { show('nav-reports'); show('mobile-nav-reports'); show('nav-safety'); show('mobile-nav-safety'); show('nav-retention'); show('mobile-nav-retention'); show('nav-admin'); show('mobile-nav-admin'); }
   }
 
   // ── Year Select ──
