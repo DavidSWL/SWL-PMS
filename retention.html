@@ -1,0 +1,128 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <link rel="icon" type="image/png" href="logo2.png" />
+  <link rel="apple-touch-icon" href="logo2.png" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Retention — SWL Performance Management</title>
+<style>
+  *,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+  :root{--green:#0E4C2D;--green-dark:#0A3B22;--green-mid:#16a34a;--green-bg:#f0fdf4;--green-border:#bbf7d0;--white:#fff;
+    --bg:#f0f4f8;--surface:#fff;--surface2:#f8fafc;--border:#e2e8f0;--border2:#f1f5f9;
+    --text:#0f172a;--sub:#475569;--muted:#94a3b8;--yellow:#d97706;--yellow-bg:#fef3c7;--red:#dc2626;--red-bg:#fee2e2}
+  body{font-family:'Segoe UI',system-ui,-apple-system,sans-serif;background:var(--bg);color:var(--text);min-height:100vh}
+  .topnav{position:fixed;top:0;left:0;right:0;height:60px;background:var(--green);display:flex;align-items:center;padding:0 1.5rem;gap:1.5rem;z-index:200;box-shadow:0 2px 12px rgba(7,40,24,.35)}
+  .brand{display:flex;align-items:center;gap:.65rem;text-decoration:none;flex-shrink:0}
+  .brand img{height:40px;width:auto;display:block;object-fit:contain}
+  .nav-links{display:flex;align-items:center;gap:.15rem;flex:1}
+  .nav-link{padding:.35rem .75rem;border-radius:7px;font-size:.875rem;font-weight:500;color:rgba(211,222,215,.7);text-decoration:none;white-space:nowrap}
+  .nav-link:hover,.nav-link.active{background:rgba(211,222,215,.15);color:#fff}.nav-link.active{font-weight:600}
+  .nav-right{display:flex;align-items:center;gap:.75rem;margin-left:auto}
+  .btn-logout{padding:.35rem .875rem;background:rgba(211,222,215,.1);border:1px solid rgba(211,222,215,.22);border-radius:7px;color:rgba(211,222,215,.8);font-size:.8rem;font-weight:600;cursor:pointer;font-family:inherit}
+  .btn-logout:hover{background:rgba(211,222,215,.2);color:#fff}
+  .page{padding-top:60px;min-height:100vh}.content{max-width:1140px;margin:0 auto;padding:1.5rem 1.25rem}
+  h1{font-size:1.5rem;font-weight:900;letter-spacing:-.03em}.sub{font-size:.8rem;color:var(--muted);margin-top:.15rem}
+  .loading{display:flex;align-items:center;justify-content:center;padding:4rem;gap:.75rem;color:var(--muted)}
+  .spinner{width:20px;height:20px;border:2px solid var(--border);border-top-color:var(--green);border-radius:50%;animation:spin .7s linear infinite}@keyframes spin{to{transform:rotate(360deg)}}
+  .banner{background:var(--green-bg);border:1px solid var(--green-border);border-radius:10px;padding:.65rem 1rem;font-size:.82rem;color:var(--green-dark);margin:1rem 0}
+  .flag{background:#fff7ed;border:1px dashed #fdba74;color:#9a3412;font-size:.73rem;padding:.5rem .8rem;border-radius:8px;margin-top:1rem;line-height:1.55}
+  .cards{display:grid;grid-template-columns:repeat(4,1fr);gap:.55rem;margin-bottom:1rem}@media(max-width:700px){.cards{grid-template-columns:repeat(2,1fr)}}
+  .kpi{background:#fff;border:1px solid var(--border);border-radius:11px;padding:.75rem}
+  .kpi .l{font-size:.6rem;font-weight:800;text-transform:uppercase;letter-spacing:.03em}
+  .kpi .n{font-size:1.5rem;font-weight:900;line-height:1.1;margin-top:.15rem}.kpi .c{font-size:.72rem;color:var(--muted);margin-top:.1rem}
+  table{width:100%;border-collapse:collapse;font-size:.8rem;background:#fff;border:1px solid var(--border);border-radius:11px;overflow:hidden}
+  th{background:var(--surface2);text-align:left;padding:.55rem .7rem;font-size:.62rem;text-transform:uppercase;letter-spacing:.03em;color:var(--muted);font-weight:800}
+  td{padding:.5rem .7rem;border-top:1px solid var(--border2)}
+  .chip{font-size:.62rem;font-weight:800;padding:.1rem .5rem;border-radius:99px}
+  .chip.ok{background:var(--green-bg);color:var(--green-dark)}.chip.warn{background:var(--yellow-bg);color:#92400e}.chip.bad{background:var(--red-bg);color:var(--red)}
+  .retbar{height:16px;background:var(--red-bg);border-radius:99px;overflow:hidden}.retbar .f{height:100%;background:var(--green-mid);border-radius:99px}
+</style>
+</head>
+<body>
+<header class="topnav">
+  <a href="dashboard.html" class="brand"><img src="logo2.png" alt="SouthWest Landscape" /></a>
+  <nav class="nav-links">
+    <a class="nav-link" id="nav-dashboard" href="dashboard.html" style="display:none">Dashboard</a>
+    <a class="nav-link" href="reviews.html">Reviews</a>
+    <a class="nav-link" id="nav-reports" href="reports.html" style="display:none">Reports</a>
+    <a class="nav-link" id="nav-safety" href="safety.html" style="display:none">Safety</a>
+    <a class="nav-link active" id="nav-retention" href="retention.html" style="display:none">Retention</a>
+    <a class="nav-link" id="nav-admin" href="adminemployees.html" style="display:none">Administration</a>
+  </nav>
+  <div class="nav-right"><button class="btn-logout" id="logout-btn">Sign out</button></div>
+</header>
+
+<div class="page"><div class="content">
+  <div id="loading" class="loading"><div class="spinner"></div> Loading…</div>
+  <div id="app" style="display:none">
+    <div><h1>Retention</h1><div class="sub">2026 baseline — field crew retention by manager/branch. Admin only.</div></div>
+    <div class="banner">Target is <b>85%+</b> retained. Involuntary/for‑cause, layoffs, transfers &amp; protected leave <b>don't count against</b> — shown separately.</div>
+    <div class="cards" id="retCards"></div>
+    <table id="retTable"></table>
+    <div class="flag"><b>Roster denominators are placeholders (italic)</b> until wired to employee records — retention % = (starting field headcount − counted separations) ÷ starting field headcount. <b>Cesar Vargas</b> is quarantined (broken hire date in the source turnover file).</div>
+  </div>
+</div></div>
+
+<script type="module">
+  import { initializeApp } from 'https://www.gstatic.com/firebasejs/10.12.2/firebase-app.js';
+  import { getAuth, signOut, onAuthStateChanged } from 'https://www.gstatic.com/firebasejs/10.12.2/firebase-auth.js';
+  const firebaseConfig = {
+    apiKey: "AIzaSyA6XJoxNAuNX0LN21WxBLS7cMbY3LJCri0",
+    authDomain: "swl-pms.firebaseapp.com",
+    projectId: "swl-pms",
+    storageBucket: "swl-pms.firebasestorage.app",
+    messagingSenderId: "465838605580",
+    appId: "1:465838605580:web:c3322da1833f219725b529"
+  };
+  console.log('%cretention.html build: retention-2026-12-15', 'color:#16a34a;font-weight:700');
+  const app = initializeApp(firebaseConfig);
+  const auth = getAuth(app);
+  const ADMIN_EMAILS = ['david@southwestlandscapeinc.com','david@southwestlandscape.com','coachdavidbp@icloud.com'];
+  document.getElementById('logout-btn').addEventListener('click', () => signOut(auth).then(()=>location.href='index.html'));
+
+  onAuthStateChanged(auth, user => {
+    if (!user) { location.href = 'index.html'; return; }
+    const email = (user.email||'').trim().toLowerCase();
+    if (!ADMIN_EMAILS.includes(email)) { location.replace('reviews.html'); return; }
+    ['nav-dashboard','nav-reports','nav-safety','nav-retention','nav-admin'].forEach(id=>{const e=document.getElementById(id);if(e)e.style.display='';});
+    document.getElementById('loading').style.display='none';
+    document.getElementById('app').style.display='block';
+    render();
+  });
+
+  // 2026 turnover (from turnover-report-2026.csv): [location, title, type]
+  const TO=[
+    ['LA','Client Representative','involuntary'],['OC','Purchase Agent','involuntary'],['OC','Sales Executive','involuntary'],
+    ['Corporate','Landscape Designer','voluntary'],['LA','Operations Specialist','voluntary'],['IE','Gardener 2','voluntary'],
+    ['Enhancements','Forman 1','voluntary'],['OC','Gardner 1','voluntary'],['IE','Gardener 2','voluntary'],['LA','Gardener 2','voluntary'],
+    ['IE','Gardener 2','voluntary'],['Trees','Groundsman 2','voluntary'],['IE','Gardener 1','voluntary'],['Enhancements','Forman 1','voluntary'],
+    ['Enhancements','Landscaper 2','voluntary'],['Enhancements','Landscaper 2','involuntary'],['LA','Gardener 1','involuntary'],
+    ['IE','Gardener 1','voluntary'],['OC','Gardener 2','voluntary'],['Trees','Advanced Pruner','voluntary'],['OC','Gardener 1','voluntary'],
+    ['OC','Foremen 1','voluntary'],['OC','Foreman 1','voluntary'],['OC','Gardener 2','voluntary'],['OC','Gardener 2','voluntary'],
+    ['IE','Gardener 2','voluntary'],['LA','Gardener 1','voluntary']
+  ];
+  const NONFIELD=['Client Representative','Purchase Agent','Sales Executive','Landscape Designer'];
+  const isField=t=>!NONFIELD.includes(t);
+  const ROSTER={OC:60,LA:45,IE:40,Enhancements:25,Trees:15};  // SAMPLE — replace with real starting roster
+  const MGR={OC:'Jim Cunningham',LA:'Yocelin Reynoso Prado',IE:'Todd Shaw',Enhancements:'Ricardo Gonzalez',Trees:'Luis Espino'};
+
+  function render(){
+    const b={};
+    TO.forEach(r=>{const loc=r[0];b[loc]=b[loc]||{sep:0,vol:0,invol:0,counted:0};b[loc].sep++;r[2]==='voluntary'?b[loc].vol++:b[loc].invol++;if(r[2]==='voluntary'&&isField(r[1]))b[loc].counted++;});
+    const branches=['OC','LA','IE','Enhancements','Trees'];
+    let totCounted=0,totRoster=0;branches.forEach(x=>{totCounted+=(b[x]?.counted||0);totRoster+=ROSTER[x];});
+    const orgRet=(totRoster-totCounted)/totRoster*100;
+    document.getElementById('retCards').innerHTML=
+      `<div class="kpi"><div class="l" style="color:var(--green-dark)">Separations</div><div class="n">${TO.length}</div><div class="c">all reasons</div></div>`+
+      `<div class="kpi"><div class="l">Counts against</div><div class="n">${totCounted}</div><div class="c">voluntary field</div></div>`+
+      `<div class="kpi"><div class="l">Excluded</div><div class="n">${TO.length-totCounted}</div><div class="c">involuntary · non‑field</div></div>`+
+      `<div class="kpi"><div class="l">Company retention</div><div class="n" style="color:${orgRet>=85?'#16a34a':'#d97706'}">${orgRet.toFixed(1)}%</div><div class="c">target 85%+</div></div>`;
+    document.getElementById('retTable').innerHTML=
+      '<tr><th>Manager / branch</th><th style="text-align:center">Sep</th><th style="text-align:center">Vol</th><th style="text-align:center">Invol</th><th style="text-align:center">Counts&nbsp;against</th><th style="text-align:center">Roster*</th><th>Retention</th></tr>'+
+      branches.map(x=>{const d=b[x]||{sep:0,vol:0,invol:0,counted:0};const ros=ROSTER[x];const ret=(ros-d.counted)/ros*100;const band=ret>=85?'ok':ret>=80?'warn':'bad';
+        return `<tr><td><b>${MGR[x]}</b><div style="font-size:.7rem;color:var(--muted)">${x}</div></td><td style="text-align:center">${d.sep}</td><td style="text-align:center">${d.vol}</td><td style="text-align:center">${d.invol}</td><td style="text-align:center;font-weight:700">${d.counted}</td><td style="text-align:center"><i style="color:var(--muted)">${ros}</i></td><td><div style="display:flex;align-items:center;gap:.5rem"><div class="retbar" style="flex:1"><div class="f" style="width:${ret}%"></div></div><b>${ret.toFixed(1)}%</b> <span class="chip ${band}">${ret>=85?'Target':ret>=80?'Near':'Below'}</span></div></td></tr>`;}).join('');
+  }
+</script>
+</body>
+</html>
