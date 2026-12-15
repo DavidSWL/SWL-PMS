@@ -6,36 +6,72 @@
   <link rel="apple-touch-icon" href="logo2.png" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Safety — SWL Performance Management</title>
-<style>
-  *,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
-  :root{--green:#0E4C2D;--green-dark:#0A3B22;--green-mid:#16a34a;--green-bg:#f0fdf4;--green-border:#bbf7d0;--white:#fff;
-    --bg:#f0f4f8;--surface:#fff;--surface2:#f8fafc;--border:#e2e8f0;--border2:#f1f5f9;
-    --text:#0f172a;--sub:#475569;--muted:#94a3b8;--yellow:#d97706;--yellow-bg:#fef3c7;--red:#dc2626;--red-bg:#fee2e2}
-  body{font-family:'Segoe UI',system-ui,-apple-system,sans-serif;background:var(--bg);color:var(--text);min-height:100vh}
-  .topnav{position:fixed;top:0;left:0;right:0;height:60px;background:var(--green);display:flex;align-items:center;padding:0 1.5rem;gap:1.5rem;z-index:200;box-shadow:0 2px 12px rgba(7,40,24,.35)}
-  .brand{display:flex;align-items:center;gap:.65rem;text-decoration:none;flex-shrink:0}
-  .brand img{height:40px;width:auto;display:block;object-fit:contain}
-  .nav-links{display:flex;align-items:center;gap:.15rem;flex:1}
-  .nav-link{padding:.35rem .75rem;border-radius:7px;font-size:.875rem;font-weight:500;color:rgba(211,222,215,.7);text-decoration:none;white-space:nowrap}
-  .nav-link:hover,.nav-link.active{background:rgba(211,222,215,.15);color:#fff}.nav-link.active{font-weight:600}
-  .nav-right{display:flex;align-items:center;gap:.75rem;margin-left:auto}
-  .btn-logout{padding:.35rem .875rem;background:rgba(211,222,215,.1);border:1px solid rgba(211,222,215,.22);border-radius:7px;color:rgba(211,222,215,.8);font-size:.8rem;font-weight:600;cursor:pointer;font-family:inherit}
-  .btn-logout:hover{background:rgba(211,222,215,.2);color:#fff}
-  .page{padding-top:60px;min-height:100vh}.content{max-width:1140px;margin:0 auto;padding:1.5rem 1.25rem}
-  h1{font-size:1.5rem;font-weight:900;letter-spacing:-.03em}.sub{font-size:.8rem;color:var(--muted);margin-top:.15rem}
-  .loading{display:flex;align-items:center;justify-content:center;padding:4rem;gap:.75rem;color:var(--muted)}
-  .spinner{width:20px;height:20px;border:2px solid var(--border);border-top-color:var(--green);border-radius:50%;animation:spin .7s linear infinite}@keyframes spin{to{transform:rotate(360deg)}}
-  .card{background:var(--surface);border:1px solid var(--border);border-radius:14px;box-shadow:0 2px 8px rgba(14,76,45,.06)}
-  .banner{background:var(--green-bg);border:1px solid var(--green-border);border-radius:10px;padding:.65rem 1rem;font-size:.82rem;color:var(--green-dark);margin:1rem 0}
-  .flag{background:#fff7ed;border:1px dashed #fdba74;color:#9a3412;font-size:.73rem;padding:.5rem .8rem;border-radius:8px;margin-top:1rem;line-height:1.55}
-  .cards{display:grid;grid-template-columns:repeat(7,1fr);gap:.55rem;margin-bottom:1rem}@media(max-width:760px){.cards{grid-template-columns:repeat(2,1fr)}}
-  .kpi{background:#fff;border:1px solid var(--border);border-radius:11px;padding:.75rem}
-  .kpi .l{font-size:.6rem;font-weight:800;text-transform:uppercase;letter-spacing:.03em}
-  .kpi .n{font-size:1.5rem;font-weight:900;line-height:1.1;margin-top:.15rem}.kpi .c{font-size:.72rem;color:var(--muted);margin-top:.1rem}
-  .bars{padding:1.1rem 1.2rem}
-  .bar{display:grid;grid-template-columns:160px 1fr 40px;gap:.6rem;align-items:center;margin-bottom:.55rem;font-size:.82rem}
-  .bar .track{height:20px;background:var(--surface2);border-radius:6px;overflow:hidden}.bar .fill{height:100%;border-radius:6px}.bar .v{font-weight:800;text-align:right}
-</style>
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+    :root {
+      --green:#0E4C2D;--green-dark:#0A3B22;--green-deep:#072818;--green-mid:#16a34a;--green-lt:#22c55e;
+      --green-bg:#f0fdf4;--green-border:#bbf7d0;--green-light:#f0fdf4;--sage:#D3DED7;
+      --bg:#f0f4f8;--surface:#ffffff;--surface2:#f8fafc;--border:#e2e8f0;--border2:#f1f5f9;
+      --text:#0f172a;--sub:#475569;--muted:#94a3b8;--yellow:#d97706;--yellow-bg:#fef3c7;--yellow-border:#fde68a;
+      --red:#dc2626;--red-bg:#fee2e2;--purple:#6d28d9;--purple-bg:#ede9fe;--white:#ffffff;
+      --accent:#d97706;--accent-bg:#fef3c7;--success:#16a34a;--success-bg:#dcfce7;--error:#dc2626;--error-bg:#fee2e2;
+      --warning:#d97706;--warning-bg:#fef3c7;--info:#1d4ed8;--info-bg:#dbeafe;
+      --gray-50:#f8fafc;--gray-100:#f1f5f9;--gray-400:#94a3b8;--gray-500:#94a3b8;--gray-600:#475569;--gray-700:#334155;--gray-900:#0f172a;
+    }
+    body { font-family:'Segoe UI',system-ui,-apple-system,sans-serif; background:var(--bg); color:var(--text); min-height:100vh; }
+    .topnav { position:fixed; top:0; left:0; right:0; height:60px; background:var(--green); display:flex; align-items:center; padding:0 1.5rem; gap:1.5rem; z-index:200; box-shadow:0 2px 12px rgba(7,40,24,.35); }
+    .brand { display:flex; align-items:center; gap:.65rem; text-decoration:none; flex-shrink:0; }
+    .brand img { height:40px; width:auto; display:block; object-fit:contain; }
+    .nav-links { display:flex; align-items:center; gap:.15rem; flex:1; }
+    .nav-link { padding:.35rem .75rem; border-radius:7px; font-size:.875rem; font-weight:500; color:rgba(211,222,215,.7); text-decoration:none; transition:background .15s,color .15s; white-space:nowrap; }
+    .nav-link:hover, .nav-link.active { background:rgba(211,222,215,.15); color:#fff; }
+    .nav-link.active { font-weight:600; }
+    .nav-right { display:flex; align-items:center; gap:.75rem; margin-left:auto; }
+    .user-chip { display:flex; align-items:center; gap:.5rem; padding:.3rem .65rem .3rem .35rem; background:rgba(211,222,215,.12); border:1px solid rgba(211,222,215,.18); border-radius:99px; }
+    .user-avatar { width:26px; height:26px; border-radius:50%; background:rgba(211,222,215,.25); color:#fff; display:flex; align-items:center; justify-content:center; font-size:.65rem; font-weight:800; flex-shrink:0; }
+    .user-name { font-size:.8125rem; color:rgba(255,255,255,.85); font-weight:500; }
+    .btn-logout { padding:.35rem .875rem; background:rgba(211,222,215,.1); border:1px solid rgba(211,222,215,.22); border-radius:7px; color:rgba(211,222,215,.8); font-size:.8rem; font-weight:600; cursor:pointer; transition:background .15s; font-family:inherit; }
+    .btn-logout:hover { background:rgba(211,222,215,.2); color:#fff; }
+    .hamburger { display:none; flex-direction:column; gap:5px; background:none; border:none; cursor:pointer; padding:.5rem; margin-left:auto; }
+    .hamburger span { display:block; width:22px; height:2px; background:#fff; border-radius:99px; }
+    .mobile-menu { display:none; position:fixed; top:60px; left:0; right:0; background:var(--green-dark); padding:.75rem; flex-direction:column; gap:.25rem; z-index:99; box-shadow:0 4px 12px rgba(0,0,0,.3); }
+    .mobile-menu.open { display:flex; }
+    .mobile-menu .nav-link { display:block; padding:.65rem .875rem; color:rgba(211,222,215,.75); }
+    .mobile-divider { height:1px; background:rgba(211,222,215,.12); margin:.35rem 0; }
+    .page { padding-top:60px; min-height:100vh; }
+    .content { max-width:1200px; margin:0 auto; padding:2rem 1.5rem; }
+    .page-header { display:flex; align-items:flex-start; justify-content:space-between; gap:1rem; flex-wrap:wrap; margin-bottom:1.75rem; }
+    .page-title h1 { font-size:1.5rem; font-weight:900; color:var(--text); letter-spacing:-.03em; }
+    .page-title p { font-size:0.8rem; color:var(--muted); margin-top:0.2rem; }
+    .header-actions { display:flex; align-items:center; gap:0.75rem; flex-wrap:wrap; }
+    .year-select { padding:0.5rem 0.75rem; border:1px solid var(--border); border-radius:8px; font-size:0.875rem; background:var(--white); color:var(--gray-900); cursor:pointer; }
+    .btn { padding:0.5rem 1.125rem; border-radius:8px; font-size:0.875rem; font-weight:600; cursor:pointer; border:none; transition:background 0.15s; }
+    .btn-secondary { background:var(--white); color:var(--gray-900); border:1px solid var(--border); }
+    .btn-secondary:hover { background:var(--gray-100); }
+    .kpi-row { display:grid; gap:1px; margin-bottom:1.75rem; background:var(--border); border-radius:12px; overflow:hidden; box-shadow:0 1px 3px rgba(0,0,0,.06); }
+    .kpi-card { background:var(--surface); padding:1.25rem 1.5rem; display:flex; flex-direction:column; gap:.25rem; }
+    .kpi-icon { font-size:1.4rem; line-height:1; }
+    .kpi-label { font-size:.65rem; font-weight:700; color:var(--muted); text-transform:uppercase; letter-spacing:.08em; }
+    .kpi-value { font-size:2rem; font-weight:900; color:var(--text); line-height:1; letter-spacing:-.04em; font-variant-numeric:tabular-nums; }
+    .kpi-sub { font-size:0.7rem; color:var(--muted); }
+    .section-header { display:flex; align-items:center; gap:0.75rem; margin-bottom:1rem; margin-top:2rem; }
+    .section-header h3 { font-size:1rem; font-weight:800; color:var(--text); letter-spacing:-.02em; }
+    .section-header .section-badge { font-size:0.7rem; font-weight:700; padding:0.2rem 0.65rem; border-radius:99px; background:var(--green-bg); color:var(--green-mid); }
+    .section-divider { height:1px; background:var(--border); flex:1; }
+    .report-card { background:var(--surface); border:1px solid var(--border); border-radius:12px; padding:1.5rem; box-shadow:0 1px 3px rgba(0,0,0,.05); }
+    .note { background:var(--surface2); border:1px solid var(--border); border-radius:10px; padding:0.75rem 1rem; font-size:0.8rem; color:var(--sub); margin-top:1.25rem; line-height:1.55; }
+    .note b { color:var(--text); }
+    .bar { display:grid; grid-template-columns:170px 1fr 44px; gap:0.75rem; align-items:center; margin-bottom:0.65rem; font-size:0.85rem; }
+    .bar:last-child { margin-bottom:0; }
+    .bar .track { height:22px; background:var(--surface2); border-radius:6px; overflow:hidden; }
+    .bar .fill { height:100%; border-radius:6px; }
+    .bar .v { font-weight:800; text-align:right; font-variant-numeric:tabular-nums; }
+    .loading { display:flex; align-items:center; justify-content:center; padding:4rem; gap:.75rem; color:var(--muted); }
+    .spinner { width:20px; height:20px; border:2px solid var(--border); border-top-color:var(--green); border-radius:50%; animation:spin .7s linear infinite; }
+    @keyframes spin { to { transform:rotate(360deg); } }
+    @media (max-width:1024px){ .kpi-row{ grid-template-columns:repeat(3,1fr)!important; } }
+    @media (max-width:768px){ .nav-links,.nav-right{ display:none; } .hamburger{ display:flex; } .kpi-row{ grid-template-columns:repeat(2,1fr)!important; } .bar{ grid-template-columns:120px 1fr 40px; } }
+  </style>
 </head>
 <body>
 <header class="topnav">
@@ -48,17 +84,40 @@
     <a class="nav-link" id="nav-retention" href="retention.html" style="display:none">Retention</a>
     <a class="nav-link" id="nav-admin" href="adminemployees.html" style="display:none">Administration</a>
   </nav>
-  <div class="nav-right"><button class="btn-logout" id="logout-btn">Sign out</button></div>
+  <div class="nav-right">
+    <div class="user-chip"><div class="user-avatar" id="user-avatar"></div><span class="user-name" id="user-name"></span></div>
+    <button class="btn-logout" id="logout-btn">Sign out</button>
+  </div>
+  <button class="hamburger" id="hamburger" aria-label="Open menu"><span></span><span></span><span></span></button>
 </header>
+<nav class="mobile-menu" id="mobile-menu">
+  <a class="nav-link" id="m-dashboard" href="dashboard.html" style="display:none">Dashboard</a>
+  <a class="nav-link" href="reviews.html">Reviews</a>
+  <a class="nav-link" id="m-reports" href="reports.html" style="display:none">Reports</a>
+  <a class="nav-link active" id="m-safety" href="safety.html" style="display:none">Safety</a>
+  <a class="nav-link" id="m-retention" href="retention.html" style="display:none">Retention</a>
+  <a class="nav-link" id="m-admin" href="adminemployees.html" style="display:none">Administration</a>
+  <div class="mobile-divider"></div>
+  <button class="btn-logout" id="logout-btn-mobile">Sign out</button>
+</nav>
 
 <div class="page"><div class="content">
-  <div id="loading" class="loading"><div class="spinner"></div> Loading…</div>
+  <div id="loading-state" class="loading"><div class="spinner"></div> Loading…</div>
   <div id="app" style="display:none">
-    <div><h1>Safety</h1><div class="sub">2026 baseline — incidents by type. The numbers you'll compare 2027 against. Admin only.</div></div>
-    <div class="banner">2026 safety is <b>totals by type</b> (91 incidents; no cost / per‑incident detail in the source file). 2027 adds per‑incident records + cost through the live incident workflow.</div>
-    <div class="cards" id="safCards"></div>
-    <div class="card bars" id="safBars"></div>
-    <div class="flag"><b>Open:</b> "Property damage (4)" is separate from Company (13) and Client (8) — confirm if it's a catch‑all or a 7th category. Cost tracking begins 2027.</div>
+    <div class="page-header">
+      <div class="page-title"><h1>Safety</h1><p>2026 baseline — incidents by type. The numbers you'll compare 2027 against.</p></div>
+      <div class="header-actions">
+        <select class="year-select" id="year-select"><option>2026</option></select>
+        <button class="btn btn-secondary" onclick="window.print()">Print / Export</button>
+      </div>
+    </div>
+
+    <div class="kpi-row" id="kpiRow"></div>
+
+    <div class="section-header"><h3>Incidents by type</h3><span class="section-badge" id="totalBadge"></span><div class="section-divider"></div></div>
+    <div class="report-card" id="bars"></div>
+
+    <div class="note"><b>Note:</b> the 2026 source file records totals by type only — no per‑incident detail or cost. Per‑incident records and cost tracking begin in 2027 through the live incident workflow. "Property damage (4)" is listed separately from Company (13) and Client (8) — confirm whether it's a catch‑all or its own category.</div>
   </div>
 </div></div>
 
@@ -73,30 +132,39 @@
     messagingSenderId: "465838605580",
     appId: "1:465838605580:web:c3322da1833f219725b529"
   };
-  console.log('%csafety.html build: safety-only-2026-12-15', 'color:#16a34a;font-weight:700');
+  console.log('%csafety.html build: safety-site-style-2026-12-15', 'color:#16a34a;font-weight:700');
   const app = initializeApp(firebaseConfig);
   const auth = getAuth(app);
   const ADMIN_EMAILS = ['david@southwestlandscapeinc.com','david@southwestlandscape.com','coachdavidbp@icloud.com'];
-  document.getElementById('logout-btn').addEventListener('click', () => signOut(auth).then(()=>location.href='index.html'));
+  const logout = () => signOut(auth).then(()=>location.href='index.html');
+  document.getElementById('logout-btn').addEventListener('click', logout);
+  document.getElementById('logout-btn-mobile').addEventListener('click', logout);
+  document.getElementById('hamburger').addEventListener('click', ()=>document.getElementById('mobile-menu').classList.toggle('open'));
 
   onAuthStateChanged(auth, user => {
     if (!user) { location.href = 'index.html'; return; }
     const email = (user.email||'').trim().toLowerCase();
     if (!ADMIN_EMAILS.includes(email)) { location.replace('reviews.html'); return; }
-    ['nav-dashboard','nav-reports','nav-safety','nav-retention','nav-admin'].forEach(id=>{const e=document.getElementById(id);if(e)e.style.display='';});
-    document.getElementById('loading').style.display='none';
+    const name = user.displayName || user.email.split('@')[0];
+    document.getElementById('user-name').textContent = name;
+    document.getElementById('user-avatar').textContent = name.split(' ').map(w=>w[0]).join('').slice(0,2).toUpperCase();
+    ['nav-dashboard','nav-reports','nav-safety','nav-retention','nav-admin','m-dashboard','m-reports','m-safety','m-retention','m-admin'].forEach(id=>{const e=document.getElementById(id);if(e)e.style.display='';});
+    document.getElementById('loading-state').style.display='none';
     document.getElementById('app').style.display='block';
     render();
   });
 
   // 2026 safety counts (from safety-report-2026.csv)
   const SAF=[['Injury',48,'#e11d48'],['Company property damage',13,'#d97706'],['Vehicle accident',10,'#2563eb'],['Client property damage',8,'#7c3aed'],['Near miss',8,'#0891b2'],['Property damage',4,'#64748b']];
+  const ICON={'Injury':'🩹','Company property damage':'🏢','Vehicle accident':'🚚','Client property damage':'🏠','Near miss':'⚠️','Property damage':'🧰'};
   function render(){
-    const tot=SAF.reduce((s,r)=>s+r[1],0),max=Math.max(...SAF.map(r=>r[1]));
-    document.getElementById('safCards').innerHTML=
-      `<div class="kpi"><div class="l" style="color:var(--green-dark)">Total 2026</div><div class="n">${tot}</div><div class="c">incidents</div></div>`+
-      SAF.map(r=>`<div class="kpi"><div class="l" style="color:${r[2]}">${r[0].replace(' damage','')}</div><div class="n">${r[1]}</div></div>`).join('');
-    document.getElementById('safBars').innerHTML=SAF.map(r=>`<div class="bar"><div>${r[0]}</div><div class="track"><div class="fill" style="width:${r[1]/max*100}%;background:${r[2]}"></div></div><div class="v">${r[1]}</div></div>`).join('');
+    const tot=SAF.reduce((s,r)=>s+r[1],0), max=Math.max(...SAF.map(r=>r[1]));
+    const kr=document.getElementById('kpiRow');
+    kr.style.gridTemplateColumns='repeat('+(SAF.length+1)+',1fr)';
+    kr.innerHTML=`<div class="kpi-card"><div class="kpi-icon">📊</div><div class="kpi-label">Total 2026</div><div class="kpi-value">${tot}</div><div class="kpi-sub">incidents</div></div>`+
+      SAF.map(r=>`<div class="kpi-card"><div class="kpi-icon">${ICON[r[0]]||'•'}</div><div class="kpi-label">${r[0].replace(' damage','')}</div><div class="kpi-value" style="color:${r[2]}">${r[1]}</div></div>`).join('');
+    document.getElementById('totalBadge').textContent=tot+' total';
+    document.getElementById('bars').innerHTML=SAF.map(r=>`<div class="bar"><div>${r[0]}</div><div class="track"><div class="fill" style="width:${r[1]/max*100}%;background:${r[2]}"></div></div><div class="v">${r[1]}</div></div>`).join('');
   }
 </script>
 </body>
