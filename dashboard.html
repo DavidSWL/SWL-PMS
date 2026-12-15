@@ -308,6 +308,8 @@
     <a class="nav-link active" href="dashboard.html">Dashboard</a>
     <a class="nav-link" href="reviews.html">Reviews</a>
     <a class="nav-link" id="nav-reports" href="reports.html" style="display:none">Reports</a>
+    <a class="nav-link" id="nav-safety" href="safety.html" style="display:none">Safety</a>
+    <a class="nav-link" id="nav-retention" href="retention.html" style="display:none">Retention</a>
     <a class="nav-link" id="nav-admin" href="adminemployees.html" style="display:none">Administration</a>
   </nav>
   <div class="nav-right">
@@ -326,6 +328,8 @@
   <a class="nav-link active" href="dashboard.html">Dashboard</a>
   <a class="nav-link" href="reviews.html">Reviews</a>
   <a class="nav-link" id="mobile-nav-reports" href="reports.html" style="display:none">Reports</a>
+  <a class="nav-link" id="mobile-nav-safety" href="safety.html" style="display:none">Safety</a>
+  <a class="nav-link" id="mobile-nav-retention" href="retention.html" style="display:none">Retention</a>
   <a class="nav-link" id="mobile-nav-admin" href="adminemployees.html" style="display:none">Administration</a>
   <div class="mobile-divider"></div>
   <button class="btn-logout" id="logout-btn-mobile">Sign out</button>
@@ -765,6 +769,10 @@ onAuthStateChanged(auth, async user => {
   if (isAdmin) {
     document.getElementById('nav-reports')?.style.setProperty('display','');
     document.getElementById('mobile-nav-reports')?.style.setProperty('display','');
+    document.getElementById('nav-safety')?.style.setProperty('display','');
+    document.getElementById('mobile-nav-safety')?.style.setProperty('display','');
+    document.getElementById('nav-retention')?.style.setProperty('display','');
+    document.getElementById('mobile-nav-retention')?.style.setProperty('display','');
     document.getElementById('nav-admin')?.style.setProperty('display','');
     document.getElementById('mobile-nav-admin')?.style.setProperty('display','');
   }
